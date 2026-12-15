@@ -7,13 +7,14 @@
     "phone": "+977 9820263775",
     "github": "https://github.com/DineshKarki10",
     "linkedin": "https://www.linkedin.com/in/dinesh-karki-",
-    "summary": "I am Computer Science undergraduate focused on machine learning and data engineering. Comfortable taking a dataset from raw ingestion through model training to a deployed, monitored service."
+    "summary": "Focused on machine learning and data engineering, taking projects from raw data through deployment and monitoring."
   },
   "education": [
     {
       "degree": "Bachelor of Science in Computer Science",
       "institution": "King's College",
       "location": "Kathmandu, Nepal",
+      "gpa": "4",
       "start": "2024",
       "end": "Present",
       "details": [
@@ -26,9 +27,10 @@
       "degree": "Higher Secondary (Science)",
       "institution": "Times College",
       "location": "Kathmandu, Nepal",
+      "gpa": "3.62",
       "start": "2022",
       "end": "2024",
-      "details": ["Distinction in Mathematics and Computer Science", "Science club lead"]
+      "details": ["Distinction in Mathematics, Physics, Chemistry and Computer Science", "Science club lead"]
     }
   ],
   "experience": [

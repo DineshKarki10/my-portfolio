@@ -7,6 +7,7 @@ interface TimelineEntry {
   company?: string;
   institution: string;
   location: string;
+  gpa?: string;
   start: string;
   end: string;
   details: string[];
@@ -60,15 +61,15 @@ const groups = [
 ];
 ---
 
-<section id="resume" class="relative py-16 lg:py-24">
+<section id="resume" class="section-space relative">
   <div class="container-site">
     <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-      <h2 class="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">Resume</h2>
+      <h2 class="resume-no-print text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">Resume</h2>
 
       <a
         href="/dinesh-karki-resume.pdf"
         download="Dinesh-Karki-Resume.pdf"
-        class="resume-no-print inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-accent px-6 py-3 font-display text-sm font-semibold text-white transition duration-300 hover:bg-accent-bright hover:shadow-[0_0_30px_-5px_#a855f7] sm:self-auto"
+        class="resume-no-print inline-flex shrink-0 items-center gap-2 self-start rounded-lg bg-accent px-6 py-3 font-display text-sm font-semibold text-white transition-colors hover:bg-[#6d28d9] sm:self-auto"
       >
         <svg
           viewBox="0 0 24 24"
@@ -88,8 +89,8 @@ const groups = [
       </a>
     </div>
 
-    <div class="resume-grid mt-10 grid gap-6 lg:grid-cols-3">
-      <div class="lg:col-span-2">
+    <div class="resume-grid mt-9 grid gap-5 sm:mt-10 sm:gap-6 md:grid-cols-[minmax(0,1.7fr)_minmax(15rem,0.8fr)]">
+      <div>
         <div class="glass-card resume-card rounded-2xl p-6 sm:p-8">
           <div class="border-b border-white/10 pb-6">
             <h3 class="text-2xl font-bold">{basics.name}</h3>
@@ -99,7 +100,7 @@ const groups = [
               <li>{basics.location}</li>
               <li>
                 <a
-                  class="resume-link -my-1 inline-block py-1 underline-offset-4 hover:underline"
+                  class="resume-link inline-block py-1 underline-offset-4 hover:underline"
                   href={`mailto:${basics.email}`}
                 >
                   {basics.email}
@@ -107,7 +108,7 @@ const groups = [
               </li>
               <li>
                 <a
-                  class="resume-link -my-1 inline-block py-1 underline-offset-4 hover:underline"
+                  class="resume-link inline-block py-1 underline-offset-4 hover:underline"
                   href={telHref(basics.phone)}
                 >
                   {basics.phone}
@@ -115,7 +116,7 @@ const groups = [
               </li>
               <li>
                 <a
-                  class="resume-link -my-1 inline-block py-1 underline-offset-4 hover:underline"
+                  class="resume-link inline-block py-1 underline-offset-4 hover:underline"
                   href={basics.github}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -125,7 +126,7 @@ const groups = [
               </li>
               <li>
                 <a
-                  class="resume-link -my-1 inline-block py-1 underline-offset-4 hover:underline"
+                  class="resume-link inline-block py-1 underline-offset-4 hover:underline"
                   href={basics.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -141,12 +142,12 @@ const groups = [
               <section class="mt-8 last:pb-0" aria-labelledby={`${id}-heading`}>
                 <h4
                   id={`${id}-heading`}
-                  class="font-display text-xs font-semibold uppercase tracking-[0.2em] text-muted"
+                  class="font-display text-sm font-semibold text-muted"
                 >
                   {heading}
                 </h4>
 
-                <ol class="resume-timeline mt-6 space-y-8">
+                <ol class="resume-timeline mt-5 space-y-7">
                   {entries.map((entry) => (
                     <li class="resume-entry relative pl-8">
                       <span class="resume-dot" aria-hidden="true" />
@@ -160,6 +161,7 @@ const groups = [
                       <p class="mt-0.5 text-sm text-muted-soft">
                         {entry.company ?? entry.institution}
                         <span class="text-muted-soft/70"> · {entry.location}</span>
+                        {entry.gpa && <span class="text-muted-soft/70"> · GPA: {entry.gpa}</span>}
                       </p>
                       <ul class="resume-details mt-3 space-y-1.5 text-sm leading-relaxed text-muted-soft">
                         {entry.details.map((detail) => (
@@ -177,7 +179,7 @@ const groups = [
 
       <div class="space-y-6">
         <div class="glass-card resume-card rounded-2xl p-6">
-          <h4 class="font-display text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+          <h4 class="font-display text-sm font-semibold text-muted">
             Projects
           </h4>
           <ul class="mt-5 space-y-4">
@@ -203,7 +205,7 @@ const groups = [
         </div>
 
         <div class="glass-card resume-card rounded-2xl p-6">
-          <h4 class="font-display text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+          <h4 class="font-display text-sm font-semibold text-muted">
             Skills
           </h4>
           <dl class="mt-5 space-y-4">
@@ -227,7 +229,7 @@ const groups = [
         </div>
 
         <div class="glass-card resume-card rounded-2xl p-6">
-          <h4 class="font-display text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+          <h4 class="font-display text-sm font-semibold text-muted">
             References
           </h4>
           <p class="mt-2 text-xs leading-relaxed text-muted-soft">{references.note}</p>

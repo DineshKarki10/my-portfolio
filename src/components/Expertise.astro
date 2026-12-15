@@ -11,6 +11,7 @@ import {
   siJavascript,
   siMongodb,
   siMysql,
+  siNextdotjs,
   siNodedotjs,
   siPython,
   siReact,
@@ -28,19 +29,19 @@ const stack = [
   { label: 'GitHub', icon: siGithub },
   { label: 'Python', icon: siPython },
   { label: 'C++', icon: siCplusplus },
-  { label: 'MongoDB', icon: siMongodb },
   { label: 'MySQL', icon: siMysql },
   { label: 'Docker', icon: siDocker },
+  { label: 'Next.js', icon: siNextdotjs },
   { label: 'AWS', caption: 'Junior AWS Architect', icon: siAmazonwebservices },
   {
     label: 'MERN Stack',
-    caption: 'MongoDB · Express · React · Node.js',
+    caption: 'MongoDB, Express, React and Node.js',
     icons: [siMongodb, siExpress, siReact, siNodedotjs],
   },
 ] as const;
 ---
 
-<section id="expertise" class="relative py-16 lg:py-24">
+<section id="expertise" class="section-space relative">
   <div class="container-site">
     <div class="max-w-2xl">
       <h2 class="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">Expertise</h2>
@@ -49,10 +50,10 @@ const stack = [
       </p>
     </div>
 
-    <ul class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+    <ul class="mt-9 grid grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
       {
         stack.map((item) => (
-          <li class="expertise-card group flex flex-col items-center justify-center gap-3 rounded-2xl px-4 py-7 text-center transition duration-300 hover:-translate-y-1 hover:border-purple-400/60 hover:shadow-lg hover:shadow-purple-500/10">
+          <li class="expertise-card group flex min-h-36 flex-col items-center justify-center gap-3 rounded-xl px-3 py-5 text-center transition-colors duration-300 hover:border-accent/40 sm:px-4 sm:py-6">
             <span class="expertise-logo">
               {'icons' in item ? (
                 <span class="grid grid-cols-2 gap-2">
@@ -69,8 +70,8 @@ const stack = [
               )}
             </span>
 
-            <p class="font-display text-sm font-semibold text-slate-800">{item.label}</p>
-            {'caption' in item && <p class="text-xs leading-snug text-slate-500">{item.caption}</p>}
+            <p class="font-display text-sm font-semibold text-ink">{item.label}</p>
+            {'caption' in item && <p class="text-xs leading-snug text-muted-soft">{item.caption}</p>}
           </li>
         ))
       }
@@ -79,26 +80,17 @@ const stack = [
 </section>
 
 <style>
-  /* Two layers instead of one flat white tile.
-
-     The tile itself is a soft violet-tinted neutral, which sits in the site's
-     purple palette and is far less glaring than a full white card. Each logo
-     then sits on a small white chip, so the official brand colours render on
-     pure white exactly as the brand intends: a near-black mark (GitHub
-     #181717) stays visible, and the light marks (JavaScript yellow, React
-     cyan) are not washed out any further than they would be on white.
-     Total white area stays small, which is what actually removes the glare. */
   .expertise-card {
-    background-color: #e6e1f7;
-    border: 1px solid rgb(206 197 233);
+    background-color: color-mix(in srgb, white 3%, var(--color-surface));
+    border: 1px solid color-mix(in srgb, white 9%, transparent);
   }
 
   .expertise-logo {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.6rem;
-    border-radius: 0.75rem;
+    padding: 0.55rem;
+    border-radius: 0.65rem;
     background-color: #ffffff;
     border: 1px solid rgb(226 232 240);
     box-shadow: 0 1px 2px rgb(15 11 26 / 0.06);
@@ -107,9 +99,17 @@ const stack = [
   @media print {
     .expertise-card,
     .expertise-logo {
-      background-color: #ffffff !important;
+      background-color: #f4f4f5 !important;
       border-color: #d4d4d8 !important;
       box-shadow: none !important;
+    }
+
+    .expertise-card .text-ink {
+      color: #111111 !important;
+    }
+
+    .expertise-card .text-muted-soft {
+      color: #4b5563 !important;
     }
   }
 </style>
