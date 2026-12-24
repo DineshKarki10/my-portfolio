@@ -23,11 +23,11 @@ export const projects: Project[] = [
     github: 'https://github.com/DineshKarki10/ecommerce-etl-pipeline',
   },
   {
-    title: 'Neural Sentiment Analyzer',
+    title: 'Documint AI Engine ',
     description:
-      'A transformer-based classifier that labels customer reviews from scraped product data, with a live Streamlit dashboard for drift monitoring.',
-    tags: ['Python', 'PyTorch', 'Transformers', 'Streamlit'],
-    github: 'https://github.com/DineshKarki10/neural-sentiment-analyzer',
-    demo: 'https://neural-sentiment-analyzer-282krtj2qzudfyyd5k8alk.streamlit.app/',
+      'RAG-powered document intelligence with PDF ingestion, ChromaDB, dual-LLM integration, and automated response evaluation.',
+    tags: ['Python', 'PyTorch', 'Transformers', 'Hugging Face', 'ChromaDB'],
+    github: 'https://github.com/DineshKarki10/documint-ai-engine',
   },
 ];
+
