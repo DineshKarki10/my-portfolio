@@ -4,7 +4,7 @@ import { projects } from '../data/projects';
 
 <section id="projects" class="section-space relative">
   <div class="container-site">
-    <div class="max-w-2xl">
+    <div class="max-w-2xl" data-reveal>
       <h2 class="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
         Projects
       </h2>
@@ -14,11 +14,14 @@ import { projects } from '../data/projects';
       </p>
     </div>
 
-    <ul class="mt-9 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+    <ul
+      class="mt-9 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6"
+      data-reveal-group
+    >
       {
         projects.map((project) => (
-          <li class="group glass-card flex flex-col rounded-xl p-5 transition-colors duration-300 hover:border-accent/40 sm:p-6">
-            <h3 class="text-lg font-semibold leading-snug transition-colors duration-300 group-hover:text-accent-bright sm:text-xl">
+          <li class="project-card group glass-card flex flex-col rounded-xl p-5 sm:p-6" data-reveal>
+            <h3 class="text-lg font-semibold leading-snug transition-colors duration-200 group-hover:text-accent-bright sm:text-xl">
               {project.title}
             </h3>
 
@@ -39,9 +42,22 @@ import { projects } from '../data/projects';
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="-my-2 inline-flex min-h-11 items-center py-2 text-white transition-colors duration-300 hover:text-accent-bright"
+                class="project-link pressable -my-2 inline-flex min-h-11 items-center gap-1.5 py-2 text-white hover:text-accent-bright"
               >
                 GitHub
+                <svg
+                  class="link-arrow h-3.5 w-3.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7"></path>
+                  <path d="M8 7h9v9"></path>
+                </svg>
                 <span class="sr-only"> repository for {project.title}</span>
               </a>
               {
@@ -50,9 +66,22 @@ import { projects } from '../data/projects';
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="-my-2 inline-flex min-h-11 items-center py-2 text-muted-soft transition-colors duration-300 hover:text-accent-bright"
+                    class="project-link pressable -my-2 inline-flex min-h-11 items-center gap-1.5 py-2 text-muted-soft hover:text-accent-bright"
                   >
                     Live Demo
+                    <svg
+                      class="link-arrow h-3.5 w-3.5"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 17 17 7"></path>
+                      <path d="M8 7h9v9"></path>
+                    </svg>
                     <span class="sr-only"> for {project.title}</span>
                   </a>
                 )
@@ -64,3 +93,43 @@ import { projects } from '../data/projects';
     </ul>
   </div>
 </section>
+
+<style>
+  .project-card {
+    transition:
+      transform 220ms var(--ease-out),
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .link-arrow {
+    transition: transform 160ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .project-card:hover {
+      border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+      box-shadow:
+        0 22px 48px -30px rgb(124 58 237 / 0.6),
+        0 0 0 1px rgb(168 85 247 / 0.08);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .project-link:hover .link-arrow {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-card {
+      transition:
+        border-color 220ms ease,
+        box-shadow 220ms ease;
+    }
+  }
+</style>

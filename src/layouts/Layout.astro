@@ -30,8 +30,59 @@ const {
     />
 
     <title>{title}</title>
+
+    <script is:inline>
+      // Only opt in to scroll-reveal hiding when the observer can reveal it.
+      if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
+    </script>
   </head>
   <body class="min-h-screen bg-surface text-ink antialiased">
     <slot />
+
+    <script is:inline>
+      (function () {
+        var groups = document.querySelectorAll('[data-reveal-group]');
+        var singles = [];
+        var revealAll = function (root) {
+          root.querySelectorAll('[data-reveal]').forEach(function (el) {
+            el.setAttribute('data-visible', '');
+          });
+        };
+
+        // A group (a grid/list) enters as one container with its own stagger, so
+        // late rows don't wait on a delay once they scroll into view.
+        document.querySelectorAll('[data-reveal]').forEach(function (el) {
+          if (!el.closest('[data-reveal-group]')) singles.push(el);
+        });
+        if (!groups.length && !singles.length) return;
+
+        if (!('IntersectionObserver' in window)) {
+          singles.forEach(function (el) {
+            el.setAttribute('data-visible', '');
+          });
+          groups.forEach(revealAll);
+          return;
+        }
+
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              if (entry.target.hasAttribute('data-reveal-group')) revealAll(entry.target);
+              else entry.target.setAttribute('data-visible', '');
+              observer.unobserve(entry.target);
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.1 }
+        );
+
+        singles.forEach(function (el) {
+          observer.observe(el);
+        });
+        groups.forEach(function (el) {
+          observer.observe(el);
+        });
+      })();
+    </script>
   </body>
 </html>

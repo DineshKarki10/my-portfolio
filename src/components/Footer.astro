@@ -12,9 +12,38 @@ const year = new Date().getFullYear();
 
     <a
       href="#top"
-      class="-my-2 inline-block py-2 font-display text-sm font-medium text-muted-soft transition-colors duration-300 hover:text-accent-bright"
+      class="back-to-top -my-2 inline-flex items-center gap-1.5 py-2 font-display text-sm font-medium text-muted-soft hover:text-accent-bright"
     >
       Back to top
+      <svg
+        class="back-to-top-icon h-3.5 w-3.5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 19V5"></path>
+        <path d="m5 12 7-7 7 7"></path>
+      </svg>
     </a>
   </div>
 </footer>
+
+<style>
+  .back-to-top {
+    transition: color 200ms ease;
+  }
+
+  .back-to-top-icon {
+    transition: transform 160ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .back-to-top:hover .back-to-top-icon {
+      transform: translateY(-2px);
+    }
+  }
+</style>

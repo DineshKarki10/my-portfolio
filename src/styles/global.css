@@ -14,6 +14,11 @@
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
+  /* Motion — strong curves (easing.dev) shared by every transition. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
   /* Layout */
   --container-site: 80rem;
 }
@@ -104,15 +109,98 @@
     border: 1px solid color-mix(in srgb, white 9%, transparent);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      scroll-behavior: auto !important;
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+  /* Pressable controls: a physical press on :active, colour changes on hover.
+     The scale is omitted for reduced-motion users; colour feedback stays. */
+  .pressable {
+    transition:
+      transform 160ms var(--ease-out),
+      color 200ms ease,
+      background-color 200ms ease,
+      border-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pressable:active {
+      transform: scale(0.97);
     }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Scroll reveal — progressive enhancement. The `js` class is only set when
+   IntersectionObserver exists, so without JavaScript every section is shown
+   normally. Elements stay in layout (opacity only) to avoid any layout shift,
+   and each group uses a short, non-uniform stagger (60–225ms). */
+html.js [data-reveal]:not([data-visible]) {
+  opacity: 0;
+}
+
+html.js [data-reveal][data-visible] {
+  animation: reveal-rise 600ms var(--ease-out) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+html.js [data-reveal-group] > [data-reveal]:nth-child(1) {
+  --reveal-delay: 0ms;
+}
+
+html.js [data-reveal-group] > [data-reveal]:nth-child(2) {
+  --reveal-delay: 60ms;
+}
+
+html.js [data-reveal-group] > [data-reveal]:nth-child(3) {
+  --reveal-delay: 100ms;
+}
+
+html.js [data-reveal-group] > [data-reveal]:nth-child(4) {
+  --reveal-delay: 135ms;
+}
+
+html.js [data-reveal-group] > [data-reveal]:nth-child(5) {
+  --reveal-delay: 165ms;
+}
+
+html.js [data-reveal-group] > [data-reveal]:nth-child(6) {
+  --reveal-delay: 190ms;
+}
+
+html.js [data-reveal-group] > [data-reveal]:nth-child(7) {
+  --reveal-delay: 210ms;
+}
+
+html.js [data-reveal-group] > [data-reveal]:nth-child(n + 8) {
+  --reveal-delay: 225ms;
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal][data-visible] {
+    animation: reveal-fade 250ms ease backwards;
   }
 }
 
@@ -133,6 +221,14 @@
 
   main {
     padding-top: 0 !important;
+  }
+
+  /* Never let a scroll-reveal hide content from the printed resume. */
+  [data-reveal],
+  html.js [data-reveal]:not([data-visible]) {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
 
   /* Site chrome and every section that is not the resume. */

@@ -25,6 +25,7 @@ pnpm-debug.log*
 
 # Kilo agent state (worktrees, sessions, setup scripts)
 .kilo/
+.agents/
 
 # editor settings
 .vscode/

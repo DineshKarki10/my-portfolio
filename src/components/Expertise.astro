@@ -43,32 +43,40 @@ const stack = [
 
 <section id="expertise" class="section-space relative">
   <div class="container-site">
-    <div class="max-w-2xl">
+    <div class="max-w-2xl" data-reveal>
       <h2 class="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">Expertise</h2>
       <p class="mt-4 text-base text-muted-soft sm:text-lg">
         The technologies I build with, from interface work to deployment.
       </p>
     </div>
 
-    <ul class="mt-9 grid grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+    <ul
+      class="mt-9 grid grid-cols-2 gap-3 sm:mt-10 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4"
+      data-reveal-group
+    >
       {
         stack.map((item) => (
-          <li class="expertise-card group flex min-h-36 flex-col items-center justify-center gap-3 rounded-xl px-3 py-5 text-center transition-colors duration-300 hover:border-accent/40 sm:px-4 sm:py-6">
-            <span class="expertise-logo">
+          <li
+            class="expertise-card group flex min-h-36 flex-col items-center justify-center gap-3 rounded-xl px-3 py-5 text-center sm:px-4 sm:py-6"
+            data-reveal
+          >
+            <div class="expertise-logo">
               {'icons' in item ? (
-                <span class="grid grid-cols-2 gap-2">
+                // 2×2 group fits the same 36px content box as a single 36px logo:
+                // 16 + 4 gap + 16 = 36px.
+                <div class="grid grid-cols-2 gap-1">
                   {item.icons.map((icon) => (
-                    <svg viewBox="0 0 24 24" class="h-6 w-6" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" aria-hidden="true">
                       <path d={icon.path} fill={`#${icon.hex}`} />
                     </svg>
                   ))}
-                </span>
+                </div>
               ) : (
                 <svg viewBox="0 0 24 24" class="h-9 w-9" aria-hidden="true">
                   <path d={item.icon.path} fill={`#${item.icon.hex}`} />
                 </svg>
               )}
-            </span>
+            </div>
 
             <p class="font-display text-sm font-semibold text-ink">{item.label}</p>
             {'caption' in item && <p class="text-xs leading-snug text-muted-soft">{item.caption}</p>}
@@ -83,17 +91,60 @@ const stack = [
   .expertise-card {
     background-color: color-mix(in srgb, white 3%, var(--color-surface));
     border: 1px solid color-mix(in srgb, white 9%, transparent);
+    transition:
+      transform 220ms var(--ease-out),
+      border-color 220ms ease,
+      box-shadow 220ms ease;
   }
 
   .expertise-logo {
     display: inline-flex;
+    flex: none;
     align-items: center;
     justify-content: center;
-    padding: 0.55rem;
+    /* Fixed box so single-logo and 2×2 MERN cards share the same footprint. */
+    width: 3.5rem;
+    height: 3.5rem;
     border-radius: 0.65rem;
     background-color: #ffffff;
     border: 1px solid rgb(226 232 240);
     box-shadow: 0 1px 2px rgb(15 11 26 / 0.06);
+    transition:
+      transform 180ms var(--ease-out),
+      box-shadow 180ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .expertise-card:hover {
+      border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+      box-shadow: 0 20px 44px -32px rgb(124 58 237 / 0.6);
+    }
+
+    .expertise-card:hover .expertise-logo {
+      box-shadow: 0 8px 22px -10px rgb(168 85 247 / 0.55);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .expertise-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .expertise-card:hover .expertise-logo {
+      transform: translateY(-2px) scale(1.04);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .expertise-card {
+      transition:
+        border-color 220ms ease,
+        box-shadow 220ms ease;
+    }
+
+    .expertise-logo {
+      transition: box-shadow 180ms ease;
+    }
   }
 
   @media print {
