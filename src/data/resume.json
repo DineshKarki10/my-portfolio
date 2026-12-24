@@ -7,6 +7,7 @@
     "phone": "+977 9820263775",
     "github": "https://github.com/DineshKarki10",
     "linkedin": "https://www.linkedin.com/in/dinesh-karki-",
+    "website": "https://karkidinesh.com.np",
     "summary": "Focused on machine learning and data engineering, taking projects from raw data through deployment and monitoring."
   },
   "education": [
@@ -35,14 +36,14 @@
   ],
   "experience": [
     {
-      "role": "Freelance Data Analyst",
-      "company": "Independent",
-      "location": "Remote",
-      "start": "2025",
+      "role": "Research and Development Intern",
+      "company": "Saral Apps",
+      "location": "On-site, Kathmandu, Nepal",
+      "start": "2027",
       "end": "Present",
       "details": [
-        "Delivered interactive dashboards in Python and Plotly for small businesses tracking sales and inventory",
-        "Wrote SQL queries and ETL scripts to consolidate client data from spreadsheets and CRMs into Postgres"
+        "Researched and prototyped features at Saral Apps, evaluating features, integrating AIs, new frameworks and APIs.",
+        "Turned successful experiments into production-ready features"
       ]
     }
   ],
@@ -60,10 +61,10 @@
       "github": "https://github.com/DineshKarki10/ecommerce-etl-pipeline"
     },
     {
-      "title": "Neural Sentiment Analyzer",
-      "description": "A transformer-based classifier that labels customer reviews from scraped product data, with a live Streamlit dashboard for drift monitoring.",
-      "tech": "Python, PyTorch, Transformers, Streamlit",
-      "github": "https://github.com/DineshKarki10/neural-sentiment-analyzer"
+      "title": "Documint AI Engine ",
+      "description": "RAG-powered document intelligence with PDF ingestion, ChromaDB, dual-LLM integration, and automated response evaluation.",
+      "tech": "Python, PyTorch, Transformers, Hugging Face, ChromaDB",
+      "github": "https://github.com/DineshKarki10/documint-ai-engine"
     }
   ],
   "references": {
@@ -81,7 +82,7 @@
   "skills": [
     {
       "category": "Languages",
-      "items": ["Python", "SQL", "JavaScript", "Bash"]
+      "items": ["Python", "SQL", "JavaScript", "Bash", "NextJS"]
     },
     {
       "category": "AI & ML",
