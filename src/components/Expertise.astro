@@ -55,9 +55,10 @@ const stack = [
       data-reveal-group
     >
       {
-        stack.map((item) => (
+        stack.map((item, index) => (
           <li
             class="expertise-card group flex min-h-36 flex-col items-center justify-center gap-3 rounded-xl px-3 py-5 text-center sm:px-4 sm:py-6"
+            style={`--tile-index: ${index}`}
             data-reveal
           >
             <div class="expertise-logo">
@@ -98,6 +99,7 @@ const stack = [
   }
 
   .expertise-logo {
+    position: relative;
     display: inline-flex;
     flex: none;
     align-items: center;
@@ -112,6 +114,36 @@ const stack = [
     transition:
       transform 180ms var(--ease-out),
       box-shadow 180ms ease;
+  }
+
+  /* A soft ring of light ripples tile-by-tile across the grid — ambient,
+     opacity-only, and visible on touch screens where hover never fires. */
+  .expertise-logo::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 0.78rem;
+    border: 1.5px solid rgb(168 85 247 / 0.85);
+    box-shadow:
+      0 0 0 4px rgb(168 85 247 / 0.12),
+      0 0 20px 2px rgb(168 85 247 / 0.5);
+    opacity: 0;
+    pointer-events: none;
+    animation: tile-wave 6s var(--ease-in-out) infinite;
+    animation-delay: calc(0.8s + var(--tile-index, 0) * 0.22s);
+  }
+
+  @keyframes tile-wave {
+    0% {
+      opacity: 0;
+    }
+    12% {
+      opacity: 0.85;
+    }
+    24%,
+    100% {
+      opacity: 0;
+    }
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -144,6 +176,11 @@ const stack = [
 
     .expertise-logo {
       transition: box-shadow 180ms ease;
+    }
+
+    .expertise-logo::after {
+      animation: none;
+      opacity: 0;
     }
   }
 
