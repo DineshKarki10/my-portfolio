@@ -36,6 +36,17 @@
   ],
   "experience": [
     {
+      "role": "Freelance Data Analyst",
+      "company": "Independent",
+      "location": "Remote",
+      "start": "2025",
+      "end": "Present",
+      "details": [
+        "Created interactive Python and Plotly dashboards to help small businesses monitor sales and inventory.",
+        "Wrote SQL queries and ETL scripts to consolidate spreadsheet and CRM data into PostgreSQL."
+      ]
+    },
+    {
       "role": "Research and Development Intern",
       "company": "Saral Apps",
       "location": "On-site, Kathmandu, Nepal",
